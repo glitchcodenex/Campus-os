@@ -1,0 +1,19 @@
+{
+  "name": "CAMPUS//OS — Academic Command Centre",
+  "short_name": "CAMPUS//OS",
+  "description": "Your college life. Organized. Tracked. Under control.",
+  "start_url": "./#/overview",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0b10",
+  "theme_color": "#0a0b10",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

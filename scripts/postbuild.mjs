@@ -1,5 +1,5 @@
-// Strips files the Sites uploader refuses (hidden files and source maps)
-// from the build output, so `deploy.json` can point straight at dist/.
+// Strips files the uploaders refuse (hidden files and source maps) from a build
+// output folder. Pass the folder as the first argument; "dist" is the default.
 import { readdirSync, rmSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -14,4 +14,5 @@ function clean(dir) {
   }
 }
 
-clean(new URL('../dist', import.meta.url).pathname)
+const target = process.argv[2] ?? 'dist'
+clean(new URL(`../${target}`, import.meta.url).pathname)
