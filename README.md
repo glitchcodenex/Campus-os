@@ -1,32 +1,54 @@
-# SaaS landing page
+# CAMPUS//OS
 
-A dark, animated marketing page for a software product: hero with a live
-product mock, logo cloud, feature bento, how it works, a tabbed showcase,
-metrics, testimonials, pricing with a billing toggle, FAQ, email capture and
-footer. Every section is its own component and all copy lives in one file.
+**Your College Life. Organized. Tracked. Under Control.**
+
+A local-first academic command centre for college students. It tracks attendance,
+assignments, exams, subjects, learning records, projects, timetables, labs,
+analytics, achievements, documents and daily logs — with no backend, no login and
+no external services.
 
 ## Run it
 
 ```sh
 bun install
-bun run dev        # http://localhost:5173 (Vite + the Worker in workerd)
-bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
+bun run dev         # http://localhost:3000 (Vite + the Worker in workerd)
+bun run typecheck   # tsc --noEmit
+bun run test        # DOM smoke test in jsdom (22 checks)
+bun run build       # dist/client (assets) + dist/campus_os/index.js (Worker)
+bun run build:pages # dist-pages (relative paths, for GitHub Pages)
 ```
 
-## Edit it
+See [DEPLOY.md](DEPLOY.md) to publish with GitHub Pages.
 
-- `src/content.ts` holds every string, price and link. Start there.
-- `src/sections/*` are the page sections. `src/App.tsx` stacks them; delete or
-  reorder lines there to remove or move a section.
-- `src/styles.css` holds the design tokens (colours, radii, fonts, keyframes).
-  Everything rounded is a squircle via `corner-shape`; true circles use `.round`.
-  Bordered surfaces use the `depth` utility instead of a border: an inset edge
-  plus a top highlight, the same treatment as the Freebuff desktop app. The
-  element must be positioned; recolour the edge with `--depth-edge`.
-- `src/worker/index.ts` is the Cloudflare Worker. `/api/subscribe` receives the
-  email form; connect it to your provider or a D1 table.
+## How it is built
+
+- **React + TypeScript + Tailwind CSS v4**, Lucide icons, Recharts for charts.
+- **Dexie / IndexedDB** holds all academic records and uploaded files.
+- **localStorage** holds only preferences and the onboarding flag.
+- **Service worker + web manifest** give offline loading and installability.
+- **JSON export / import** back up every record and stored file, with duplicate
+  detection and validation; the Dexie schema is versioned for migrations.
+
+### Key files
+
+| Path | Purpose |
+| --- | --- |
+| `src/landing/Landing.tsx` | Introduction screen (replayable from Settings) |
+| `src/components/Shell.tsx` | Sidebar, top bar, mobile navigation, page routing |
+| `src/lib/db.ts` | Dexie schema and settings defaults |
+| `src/lib/store.tsx` | Data provider, CRUD, notifications, backup and restore |
+| `src/lib/calc.ts` | Attendance maths and target planning |
+| `src/lib/types.ts` | All entities |
+| `src/pages/*` | One file per module |
+
+## Data rules
+
+- Every dashboard number is computed from stored records. Nothing is hardcoded.
+- Attendance is only recorded when you save an entry; cancelled classes are
+  excluded from the percentage.
+- Empty states explain what to add next rather than showing sample records.
 
 ## Deploy with Freebuff Sites
 
-`deploy.json` already points at the build output. After `bun run build`, deploy
-it with the `sites_deploy` tool (or the Sites API) from this directory.
+`deploy.json` points at the build output. Run `bun run build`, then deploy with
+the Sites tool from this directory.
