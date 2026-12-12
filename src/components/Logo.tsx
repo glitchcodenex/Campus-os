@@ -1,34 +1,23 @@
-import { cx } from '../lib/cx'
-import { brand } from '../content'
+import { cx } from './ui'
 
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ size = 32 }: { size?: number }) {
   return (
-    <span
-      aria-hidden
-      className={cx(
-        'depth relative grid size-8 shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-surface-2 to-raised',
-        className,
-      )}
-    >
-      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="url(#logo-g)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <defs>
-          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff9a6b" />
-            <stop offset="1" stopColor="#ffc46b" />
-          </linearGradient>
-        </defs>
-        <path d="M6 16 12 6l6 10" />
-        <circle cx="12" cy="18.5" r="1.2" fill="url(#logo-g)" stroke="none" />
-      </svg>
-    </span>
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="shrink-0">
+      <rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="var(--color-surface-2)" />
+      <rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="none" stroke="var(--color-line-strong)" />
+      <path d="M13 12h14M13 28h14M13 12v16" stroke="var(--color-fg)" strokeWidth="2.5" strokeLinecap="square" />
+      <path d="M24 20h4M26 18v4" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="square" />
+    </svg>
   )
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ compact, className }: { compact?: boolean; className?: string }) {
   return (
-    <a href="#" className={cx('inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg', className)}>
-      <LogoMark />
-      {brand.name}
-    </a>
+    <span className={cx('inline-flex items-center gap-2.5', className)}>
+      <LogoMark size={compact ? 28 : 32} />
+      <span className={cx('font-semibold tracking-tight', compact ? 'text-sm' : 'text-base')}>
+        CAMPUS<span className="text-accent">//</span>OS
+      </span>
+    </span>
   )
 }
