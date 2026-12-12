@@ -1,35 +1,56 @@
-import { Cta } from './sections/Cta'
-import { Faq } from './sections/Faq'
-import { Features } from './sections/Features'
-import { Footer } from './sections/Footer'
-import { Hero } from './sections/Hero'
-import { LogoCloud } from './sections/LogoCloud'
-import { Metrics } from './sections/Metrics'
-import { Nav } from './sections/Nav'
-import { Pricing } from './sections/Pricing'
-import { Showcase } from './sections/Showcase'
-import { Steps } from './sections/Steps'
-import { Testimonials } from './sections/Testimonials'
+import { useEffect } from 'react'
+import { AppShell } from './components/Shell'
+import { LogoMark } from './components/Logo'
+import { useRoute } from './lib/router'
+import { useApp } from './lib/store'
+import { Landing } from './landing/Landing'
 
-// The page is a stack of independent sections. Remove or reorder freely;
-// copy for each lives in src/content.ts.
 export function App() {
+  const { ready, settings, saveSettings, error } = useApp()
+  const { route, param, navigate } = useRoute()
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', settings.theme === 'dark' ? '#0a0b10' : '#f4f5f9')
+  }, [settings.theme])
+
+  const showIntro = !settings.onboarded || route === 'intro'
+
+  if (!ready) {
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg">
+        <LogoMark size={44} />
+        <p className="font-mono text-[11px] tracking-[0.2em] text-faint">LOADING LOCAL WORKSPACE</p>
+      </div>
+    )
+  }
+
+  if (showIntro) {
+    const visiting = settings.onboarded && route === 'intro'
+    return (
+      <Landing
+        onEnter={() => {
+          if (visiting) {
+            navigate('overview')
+          } else {
+            saveSettings({ onboarded: true })
+            navigate('overview')
+          }
+        }}
+        enterLabel={visiting ? 'BACK TO DASHBOARD' : 'ENTER YOUR CAMPUS'}
+      />
+    )
+  }
+
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <LogoCloud />
-        <Features />
-        <Steps />
-        <Showcase />
-        <Metrics />
-        <Testimonials />
-        <Pricing />
-        <Faq />
-        <Cta />
-      </main>
-      <Footer />
+      {error && (
+        <div className="border-b border-bad/30 bg-bad/10 px-4 py-2 text-center text-xs text-bad">
+          Local storage problem: {error}. Your data may not be saved.
+        </div>
+      )}
+      <AppShell route={route} param={param} navigate={navigate} />
     </>
   )
 }
