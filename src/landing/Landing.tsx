@@ -129,6 +129,13 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
             >
               {settings.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
+            {settings.avatar && (
+              <img
+                src={settings.avatar}
+                alt={settings.name ? `${settings.name} profile photo` : 'Profile photo'}
+                className="h-8 w-8 rounded-full border border-line object-cover"
+              />
+            )}
             <Button variant="primary" size="sm" icon={ArrowRight} className="flex-row-reverse" onClick={onEnter}>
               Enter
             </Button>
