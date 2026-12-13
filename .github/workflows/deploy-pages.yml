@@ -28,12 +28,24 @@ jobs:
         run: bun run typecheck
       - name: Build for Pages
         run: bun run build:pages
-      - uses: actions/upload-pages-artifact@v3
+      - name: Package the Pages bundle
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages
+      - name: Keep the build for branch previews
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: campus-os-preview
+          path: dist-pages
+          retention-days: 7
 
   deploy:
     needs: build
+    # The github-pages environment only allows the default branch. A manual run
+    # on another branch still type checks and builds, then stops here.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
