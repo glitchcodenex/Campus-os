@@ -57,6 +57,9 @@ export function useApp(): StoreValue {
 
 const shownBrowserNotifications = new Set<string>()
 
+const BLOCKED_MESSAGE =
+  'Another CAMPUS//OS tab is holding an older copy of the database. Close the other tabs, then reload this page.'
+
 export function DataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<DataState>(EMPTY_DATA)
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS)
@@ -77,18 +80,44 @@ export function DataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true
     setSettings(readLocalSettings())
+
+    // An older tab can hold the database and block the schema update. Say so
+    // at once instead of leaving the boot screen waiting on a promise that
+    // only settles when that tab closes.
+    const onBlocked = () => {
+      if (alive) setError(BLOCKED_MESSAGE)
+    }
+    db.on('blocked', onBlocked)
+
+    // If the update is still pending after a few seconds, explain it anyway:
+    // some browsers do not fire the blocked event for a missing version.
+    const slow = window.setTimeout(() => {
+      if (alive && !db.isOpen()) setError(BLOCKED_MESSAGE)
+    }, 5000)
+
     ;(async () => {
+      // db.open() stays pending while another tab blocks the update, so the
+      // app must not wait on it to show its first screen. When the other tab
+      // closes the same promise resolves and the records load by themselves.
       try {
-        if (!db.isOpen()) await db.open()
+        await db.open()
         await refresh()
+        if (alive) {
+          setError(null)
+          setReady(true)
+        }
       } catch (e) {
-        if (alive) setError(e instanceof Error ? e.message : 'Local storage could not be opened.')
-      } finally {
-        if (alive) setReady(true)
+        if (alive) {
+          setError(e instanceof Error ? e.message : 'Local storage could not be opened.')
+          setReady(true)
+        }
       }
     })()
+
     return () => {
       alive = false
+      window.clearTimeout(slow)
+      db.on('blocked').unsubscribe(onBlocked)
     }
   }, [refresh])
 
