@@ -280,6 +280,8 @@ export interface NotifyPrefs {
 
 export interface AppSettings {
   name: string
+  /** Small square profile photo, stored as a data URL. */
+  avatar?: string
   college: string
   department: string
   degree: string

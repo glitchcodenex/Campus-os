@@ -87,6 +87,7 @@ export const db = new CampusDB()
 
 export const DEFAULT_SETTINGS: AppSettings = {
   name: '',
+  avatar: '',
   college: '',
   department: '',
   degree: '',

@@ -169,8 +169,14 @@ export function AppShell({
               collapsed && 'justify-center',
             )}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-[11px] font-semibold text-accent">
-              {settings.name ? initials(settings.name) : 'Me'}
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-2 text-[11px] font-semibold text-accent">
+              {settings.avatar ? (
+                <img src={settings.avatar} alt="" className="h-full w-full object-cover" />
+              ) : settings.name ? (
+                initials(settings.name)
+              ) : (
+                'Me'
+              )}
             </span>
             {!collapsed && (
               <span className="min-w-0">
@@ -261,9 +267,15 @@ export function AppShell({
                 type="button"
                 onClick={() => navigate('settings')}
                 aria-label="Open student profile"
-                className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface-2 text-[11px] font-semibold text-accent transition-colors hover:border-line-strong"
+                className="ml-1 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-2 text-[11px] font-semibold text-accent transition-colors hover:border-line-strong"
               >
-                {settings.name ? initials(settings.name) : 'Me'}
+                {settings.avatar ? (
+                  <img src={settings.avatar} alt="" className="h-full w-full object-cover" />
+                ) : settings.name ? (
+                  initials(settings.name)
+                ) : (
+                  'Me'
+                )}
               </button>
             </div>
           </div>

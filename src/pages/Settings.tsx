@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
+  Trash2,
   Upload,
   User,
   WifiOff,
@@ -33,6 +34,54 @@ import type { PageProps } from '../lib/router'
 import { useApp } from '../lib/store'
 import type { DashboardWidgets, NotifyPrefs } from '../lib/types'
 import { fmtBytes } from '../lib/utils'
+
+const AVATAR_PIXELS = 192
+
+/** Loads the file, crops the centre square, and returns a small JPEG data URL. */
+function makeAvatar(file: File): Promise<string> {
+  if (!file.type.startsWith('image/')) {
+    return Promise.reject(new Error('Choose an image file: PNG, JPG or WebP.'))
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    return Promise.reject(new Error('That image is larger than 8 MB. Choose a smaller one.'))
+  }
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const image = new Image()
+    image.onload = () => {
+      try {
+        const side = Math.min(image.naturalWidth, image.naturalHeight)
+        if (!side) throw new Error('That image has no visible pixels.')
+        const canvas = document.createElement('canvas')
+        canvas.width = AVATAR_PIXELS
+        canvas.height = AVATAR_PIXELS
+        const ctx = canvas.getContext('2d')
+        if (!ctx) throw new Error('This browser cannot prepare the image.')
+        ctx.drawImage(
+          image,
+          (image.naturalWidth - side) / 2,
+          (image.naturalHeight - side) / 2,
+          side,
+          side,
+          0,
+          0,
+          AVATAR_PIXELS,
+          AVATAR_PIXELS,
+        )
+        resolve(canvas.toDataURL('image/jpeg', 0.86))
+      } catch (e) {
+        reject(e instanceof Error ? e : new Error('The photo could not be used.'))
+      } finally {
+        URL.revokeObjectURL(url)
+      }
+    }
+    image.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('This file is not an image this browser can read.'))
+    }
+    image.src = url
+  })
+}
 
 const WIDGET_LABELS: Record<keyof DashboardWidgets, string> = {
   stats: 'Summary metrics',
@@ -84,9 +133,11 @@ export function SettingsPage({ navigate }: PageProps) {
   const [busy, setBusy] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
   const [notifyMessage, setNotifyMessage] = useState('')
+  const [avatarError, setAvatarError] = useState('')
   const [storage, setStorage] = useState<{ usage: number; quota: number } | null>(null)
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
   const fileRef = useRef<HTMLInputElement>(null)
+  const avatarRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !navigator.storage?.estimate) return
@@ -102,6 +153,16 @@ export function SettingsPage({ navigate }: PageProps) {
       window.removeEventListener('offline', off)
     }
   }, [data])
+
+  const pickAvatar = async (file: File) => {
+    setAvatarError('')
+    try {
+      saveSettings({ avatar: await makeAvatar(file) })
+      setSaved('Profile photo saved.')
+    } catch (e) {
+      setAvatarError(e instanceof Error ? e.message : 'The photo could not be used.')
+    }
+  }
 
   const saveProfile = () => {
     saveSettings({
@@ -184,6 +245,50 @@ export function SettingsPage({ navigate }: PageProps) {
       <div className="grid gap-3 lg:grid-cols-2">
         <Card>
           <CardHeader icon={User} title="Student profile" subtitle="Shown in the sidebar and on your dashboard." />
+          <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-4">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-2 text-accent">
+              {settings.avatar ? (
+                <img src={settings.avatar} alt="Your profile photo" className="h-full w-full object-cover" />
+              ) : (
+                <User size={20} />
+              )}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-medium">Profile photo</p>
+              <p className="text-[10px] leading-relaxed text-faint">
+                PNG, JPG or WebP up to 8 MB. It is cropped square and kept in this browser.
+              </p>
+              {avatarError && <p className="mt-1 text-[11px] text-bad">{avatarError}</p>}
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" icon={Upload} onClick={() => avatarRef.current?.click()}>
+                {settings.avatar ? 'Change photo' : 'Add photo'}
+              </Button>
+              {settings.avatar && (
+                <Button
+                  size="sm"
+                  icon={Trash2}
+                  onClick={() => {
+                    saveSettings({ avatar: '' })
+                    setSaved('Profile photo removed.')
+                  }}
+                >
+                  Remove
+                </Button>
+              )}
+            </div>
+            <input
+              ref={avatarRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                if (file) void pickAvatar(file)
+                e.target.value = ''
+              }}
+            />
+          </div>
           <div className="grid gap-3 p-4 sm:grid-cols-2">
             <Field label="Full name" className="sm:col-span-2">
               <Input value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} placeholder="Your name" />
