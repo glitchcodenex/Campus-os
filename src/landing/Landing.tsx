@@ -102,6 +102,13 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
 
   return (
     <div className="min-h-dvh bg-bg text-fg">
+      <div className="flex items-center justify-between border-b border-line bg-surface/70 px-4 py-1.5 font-mono text-[10px] tracking-[0.18em] text-faint sm:px-6">
+        <span>LOCAL-FIRST · NO ACCOUNT · NO TRACKING</span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_6px_var(--color-ok)]" />
+          SYSTEM READY
+        </span>
+      </div>
       <header
         className={cx(
           'sticky top-0 z-40 border-b transition-colors',
@@ -156,17 +163,18 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
               }
               fontSize={14}
               spacing={1}
-              density={0.62}
-              baseOpacity={0.13}
+              density={0.6}
+              baseOpacity={0.1}
               glitchAmount={0.4}
               speed={0.9}
               flow={0.45}
               cursorRadius={170}
               clickEffect="tear"
-              edgeFade={0.4}
+              edgeFade={0.45}
             />
           </div>
-          <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-60" aria-hidden />
+          <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-70" aria-hidden />
+          <div className="scanlines pointer-events-none absolute inset-0 opacity-40" aria-hidden />
           <div
             className="pointer-events-none absolute left-1/2 top-[-12rem] h-[26rem] w-[46rem] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
             style={{ background: 'radial-gradient(circle, var(--color-accent-soft), transparent 70%)' }}
@@ -174,9 +182,10 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
           />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+              <span className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_6px_var(--color-ok)]" />
                 PERSONAL ACADEMIC COMMAND CENTRE
+                <span className="text-faint">v1.0</span>
               </span>
               <h1 className="mt-5 text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
                 Take Control of

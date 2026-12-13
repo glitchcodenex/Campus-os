@@ -158,6 +158,7 @@ export function AppShell({
           {collapsed ? <LogoMark size={28} /> : <Logo />}
         </div>
         <nav className="scroll-thin flex-1 overflow-y-auto px-2.5 py-4" aria-label="Main navigation">
+          {!collapsed && <p className="readout px-2 pb-2">Modules</p>}
           <NavLinks route={route} navigate={navigate} collapsed={collapsed} />
         </nav>
         <div className={cx('border-t border-line p-2.5', collapsed && 'px-1.5')}>
@@ -240,6 +241,10 @@ export function AppShell({
             </div>
 
             <div className="flex flex-1 items-center justify-end gap-1.5 sm:gap-2">
+              <span className="hidden items-center gap-1.5 rounded-md border border-line bg-surface px-2 py-1 font-mono text-[10px] tracking-[0.12em] text-faint xl:flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_6px_var(--color-ok)]" />
+                {offline ? 'LOCAL ONLY' : 'SYS READY'}
+              </span>
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
@@ -262,7 +267,9 @@ export function AppShell({
               </button>
               <NotificationBell navigate={navigate} />
               <div className="mx-1 hidden h-6 w-px bg-line sm:block" />
-              <span className="hidden text-[11px] text-faint lg:block">{fmtDateLong(today())}</span>
+              <span className="hidden font-mono text-[10px] tracking-[0.1em] text-faint lg:block">
+                [{fmtDateLong(today())}]
+              </span>
               <button
                 type="button"
                 onClick={() => navigate('settings')}
