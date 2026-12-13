@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import {
   useEffect,
   type ButtonHTMLAttributes,
@@ -453,7 +454,9 @@ export function Modal({
   }, [open, onClose])
 
   if (!open) return null
-  return (
+  // Render on body: a parent with a CSS transform (page entry animation) would
+  // otherwise become the containing block and push the dialog off screen.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
       <div className="absolute inset-0 animate-fade bg-black/55 backdrop-blur-[3px]" onClick={onClose} />
       <div
@@ -481,7 +484,8 @@ export function Modal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
