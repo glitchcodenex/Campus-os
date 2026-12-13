@@ -105,8 +105,13 @@ check(
 )
 check('boot offers a way out', Boolean(Array.from(document.querySelectorAll('button')).find((b) => /skip intro/i.test(b.textContent ?? ''))))
 await click('SKIP INTRO')
-check('app is usable after the boot', await waitFor(() => text().includes('Start your command centre')))
+check(
+  'information screen follows the intro',
+  await waitFor(() => text().includes('Take Control of') && text().includes('ENTER DASHBOARD')),
+)
 check('boot overlay is gone', !document.querySelector('[aria-label="CAMPUS//OS is starting"]'))
+await click('ENTER DASHBOARD')
+check('dashboard opens after ENTER DASHBOARD', await waitFor(() => text().includes('Start your command centre')))
 
 // ---- Add a subject through the form ----
 await click('Subjects')
@@ -183,6 +188,7 @@ root = createRoot(document.getElementById('root')!)
 await render()
 check('boot does not replay in the same session', !text().includes('INITIALIZING CAMPUS//OS'))
 check('app restores session after remount', await waitFor(() => text().includes('100.0%')))
+check('information screen does not return in the same session', !text().includes('ENTER DASHBOARD'))
 
 // ---- Backup export shape ----
 const { makeBackup } = await import('../src/lib/backup')
@@ -204,6 +210,11 @@ const backup = makeBackup(
     documents: [],
     logs: [],
     notifications: [],
+    revisionTopics: [],
+    revisionResources: [],
+    revisionTasks: [],
+    revisionSessions: [],
+    revisionCycles: [],
   },
   {
     name: 'Test Student',
@@ -214,8 +225,9 @@ const backup = makeBackup(
     academicYear: '2026–27',
     semester: '5',
     attendanceTarget: 75,
+    revisionTarget: 3,
     theme: 'dark',
-    widgets: { stats: true, priorities: true, timetable: true, deadlines: true, exams: true, subjects: true, projects: true, events: true, recent: true },
+    widgets: { stats: true, priorities: true, timetable: true, deadlines: true, exams: true, subjects: true, projects: true, events: true, recent: true, revision: true },
     notify: { deadlines: true, exams: true, events: true, attendance: true, lr: true, milestones: true },
     browserNotifications: false,
     onboarded: true,
@@ -224,6 +236,53 @@ const backup = makeBackup(
 )
 check('backup contains records', backup.data.subjects.length === 1 && backup.data.attendance.length === 1)
 check('backup is versioned', backup.app === 'campus-os' && backup.version === 2)
+
+// ---- REVISION//HUB ----
+await click('Revision Hub')
+check('revision hub opens', await waitFor(() => text().includes('REVISION//HUB')))
+check('revision hub shows streak cards', text().includes('Current streak') && text().includes('Longest streak'))
+await click('Modules')
+check('revision module manager opens', await waitFor(() => text().includes('Add subject')))
+check(
+  'existing subject appears in the hub',
+  await waitFor(() => text().includes('Database Management Systems')),
+  text().slice(0, 40),
+)
+
+// Streak engine: local dates, no duplicates, current streak survives today.
+const { streakStats, validateResourceUrl, isDuplicateSession } = await import('../src/lib/revision')
+const { today, addDays } = await import('../src/lib/utils')
+const stamp = Date.now()
+const makeSession = (date: string) => ({
+  id: date + Math.random(),
+  createdAt: stamp,
+  updatedAt: stamp,
+  date,
+  cycle: 'first' as const,
+  topicIds: ['t1'],
+  startedAt: stamp,
+  completed: true,
+})
+const streakA = streakStats([
+  makeSession(addDays(today(), -2)),
+  makeSession(addDays(today(), -1)),
+  makeSession(today()),
+  makeSession(today()),
+])
+check('streak counts one day once', streakA.totalDays === 3 && streakA.current === 3, `${streakA.totalDays}/${streakA.current}`)
+const streakB = streakStats([makeSession(addDays(today(), -3)), makeSession(addDays(today(), -2))])
+check('missed day resets the current streak', streakB.longest === 2 && streakB.current === 0)
+const streakC = streakStats([makeSession(addDays(today(), -1))])
+check('yesterday keeps the streak alive today', streakC.current === 1)
+check('bad resource URLs are rejected', Boolean(validateResourceUrl('not a url')) && Boolean(validateResourceUrl('javascript:alert(1)')))
+check('Drive share links are accepted', validateResourceUrl('https://drive.google.com/drive/folders/abc') === null)
+check(
+  'duplicate sessions are blocked',
+  isDuplicateSession(
+    [{ ...makeSession(today()), moduleId: 'm1', topicIds: ['t1'], endedAt: stamp } as never],
+    { moduleId: 'm1', topicIds: ['t1'], at: stamp + 20000 },
+  ),
+)
 
 console.log(results.join('\n'))
 const failures = results.filter((line) => line.startsWith('FAIL'))

@@ -437,7 +437,7 @@ export function LearningPage({ navigate }: PageProps) {
               {form.sections[section.key].length > 0 && (
                 <ul className="mt-2 flex flex-col gap-1">
                   {form.sections[section.key].map((topic) => (
-                    <li key={topic.id} className="flex items-start gap-2 rounded-lg border border-line bg-surface px-2 py-1.5">
+                    <li key={topic.id} className="flex items-start gap-2 rounded-lg border border-line bg-surface-2 px-2 py-1.5">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
                       <span className="min-w-0 flex-1 text-[11px] leading-relaxed">{topic.text}</span>
                       <IconButton
@@ -516,7 +516,7 @@ export function LearningPage({ navigate }: PageProps) {
               <Badge tone={detail.status === 'Submitted' ? 'ok' : detail.status === 'Completed' ? 'accent' : 'neutral'}>
                 {detail.status}
               </Badge>
-              <Badge tone="violet">{detail.template}</Badge>
+              <Badge tone="cool">{detail.template}</Badge>
               <span className="text-[11px] text-faint">{Object.values(detail.sections).flat().length} topics</span>
             </div>
             {SECTION_DEFS.map((section) => {

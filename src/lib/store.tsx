@@ -36,6 +36,7 @@ interface StoreValue {
   patch: <K extends TableKey>(table: K, id: string, changes: Partial<DataMap[K]>) => Promise<void>
   remove: (table: TableKey, id: string) => Promise<void>
   removeSubject: (id: string) => Promise<void>
+  removeModule: (id: string) => Promise<void>
   removeProject: (id: string) => Promise<void>
   refresh: () => Promise<void>
   resetAll: () => Promise<void>
@@ -143,12 +144,40 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const removeSubject = useCallback(
     async (id: string) => {
-      await db.transaction('rw', db.subjects, db.modules, db.attendance, db.timetable, async () => {
-        await db.modules.where('subjectId').equals(id).delete()
-        await db.attendance.where('subjectId').equals(id).delete()
-        await db.timetable.where('subjectId').equals(id).delete()
-        await db.subjects.delete(id)
-      })
+      const moduleIds = (await db.modules.where('subjectId').equals(id).toArray()).map((m) => m.id)
+      await db.transaction(
+        'rw',
+        [
+          db.subjects,
+          db.modules,
+          db.attendance,
+          db.timetable,
+          db.revisionTopics,
+          db.revisionResources,
+          db.revisionCycles,
+        ],
+        async () => {
+          for (const moduleId of moduleIds) {
+            await db.revisionTopics.where('moduleId').equals(moduleId).delete()
+            await db.revisionResources.where('moduleId').equals(moduleId).delete()
+            await db.revisionCycles.where('moduleId').equals(moduleId).delete()
+          }
+          await db.modules.where('subjectId').equals(id).delete()
+          await db.attendance.where('subjectId').equals(id).delete()
+          await db.timetable.where('subjectId').equals(id).delete()
+          await db.subjects.delete(id)
+        },
+      )
+      // Revision history stays: sessions keep the streak, tasks keep their dates.
+      const unlink = async (table: 'revisionTasks' | 'revisionSessions') => {
+        const rows = await db.table<{ id: string; subjectId?: string; moduleId?: string; topicIds: string[] }>(table).toArray()
+        const updates = rows
+          .filter((r) => r.subjectId === id || (r.moduleId ? moduleIds.includes(r.moduleId) : false))
+          .map((r) => ({ ...r, subjectId: undefined, moduleId: undefined, topicIds: [] }))
+        if (updates.length) await db.table(table).bulkPut(updates)
+      }
+      await unlink('revisionTasks')
+      await unlink('revisionSessions')
       const clear = async (table: 'tasks' | 'exams' | 'lrs' | 'projects' | 'labs' | 'documents') => {
         const rows = (await db.table(table).toArray()) as { id: string; subjectId?: string }[]
         const updates = rows
@@ -158,6 +187,36 @@ export function DataProvider({ children }: { children: ReactNode }) {
       }
       for (const table of ['tasks', 'exams', 'lrs', 'projects', 'labs', 'documents'] as const) {
         await clear(table)
+      }
+      await refresh()
+    },
+    [refresh],
+  )
+
+  const removeModule = useCallback(
+    async (id: string) => {
+      await db.transaction(
+        'rw',
+        db.modules,
+        db.revisionTopics,
+        db.revisionResources,
+        db.revisionCycles,
+        async () => {
+          await db.revisionTopics.where('moduleId').equals(id).delete()
+          await db.revisionResources.where('moduleId').equals(id).delete()
+          await db.revisionCycles.where('moduleId').equals(id).delete()
+          await db.modules.delete(id)
+        },
+      )
+      const rows = await db.revisionSessions.where('moduleId').equals(id).toArray()
+      if (rows.length) {
+        await db.revisionSessions.bulkPut(
+          rows.map((r) => ({ ...r, moduleId: undefined, topicIds: [] })),
+        )
+      }
+      const plans = await db.revisionTasks.where('moduleId').equals(id).toArray()
+      if (plans.length) {
+        await db.revisionTasks.bulkPut(plans.map((r) => ({ ...r, moduleId: undefined, topicIds: [] })))
       }
       await refresh()
     },
@@ -344,6 +403,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       patch,
       remove,
       removeSubject,
+      removeModule,
       removeProject,
       refresh,
       resetAll,
@@ -363,6 +423,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       patch,
       remove,
       removeSubject,
+      removeModule,
       removeProject,
       refresh,
       resetAll,

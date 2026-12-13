@@ -159,7 +159,7 @@ export function initials(name: string): string {
     .join('')
 }
 
-export const COLORS = ['#8b93ff', '#54c7ec', '#3ddc97', '#f5b544', '#fb7185', '#c084fc', '#f97362', '#2dd4bf']
+export const COLORS = ['#D6A34D', '#8A969F', '#63B58A', '#E0AA55', '#DF7777', '#B08A5E', '#6F7C87', '#4F5A63']
 
 /** Small date label for the landing preview (month + year only). */
 export function dateOfPreview(): string {

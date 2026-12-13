@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { BootSequence } from './boot/BootSequence'
-import { REPLAY_BOOT_EVENT, bootedThisSession } from './boot/session'
+import {
+  REPLAY_BOOT_EVENT,
+  bootedThisSession,
+  enteredThisSession,
+  markEntered,
+} from './boot/session'
 import { AppShell } from './components/Shell'
 import { LogoMark } from './components/Logo'
 import { useRoute } from './lib/router'
@@ -8,16 +13,24 @@ import { useApp } from './lib/store'
 import { Landing } from './landing/Landing'
 
 export function App() {
-  const { ready, settings, saveSettings, error } = useApp()
+  const { ready, saveSettings, error } = useApp()
   const { route, param, navigate } = useRoute()
   // The boot plays once per browser session. Settings can ask for it again.
   const [booting, setBooting] = useState(() => !bootedThisSession())
+  // The information screen follows the boot, also once per session.
+  const [entered, setEntered] = useState(() => enteredThisSession())
+  // A direct link such as #/settings skips both and opens that page.
+  const [deepLink] = useState(() => {
+    const first = window.location.hash.replace(/^#\/?/, '').split('/')[0]
+    return Boolean(first) && first !== 'overview'
+  })
 
+  // CAMPUS//OS is dark only: OBSIDIAN × AMBER.
   useEffect(() => {
-    document.documentElement.dataset.theme = settings.theme
+    document.documentElement.dataset.theme = 'dark'
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', settings.theme === 'dark' ? '#0a0b10' : '#f4f5f9')
-  }, [settings.theme])
+    if (meta) meta.setAttribute('content', '#0B0D0F')
+  }, [])
 
   useEffect(() => {
     const replay = () => setBooting(true)
@@ -25,18 +38,22 @@ export function App() {
     return () => window.removeEventListener(REPLAY_BOOT_EVENT, replay)
   }, [])
 
+  const enterDashboard = () => {
+    markEntered()
+    setEntered(true)
+    saveSettings({ onboarded: true })
+    navigate('overview')
+  }
+
+  const enterLabel = 'ENTER DASHBOARD'
+
   // The long-form introduction page stays reachable at #/intro.
   if (route === 'intro') {
-    return (
-      <Landing
-        onEnter={() => {
-          saveSettings({ onboarded: true })
-          navigate('overview')
-        }}
-        enterLabel="BACK TO DASHBOARD"
-      />
-    )
+    return <Landing onEnter={enterDashboard} enterLabel={enterLabel} />
   }
+
+  // Step two of the start-up: the information screen before the dashboard.
+  const showInfo = ready && !entered && !deepLink && route === 'overview'
 
   return (
     <>
@@ -46,7 +63,9 @@ export function App() {
         </div>
       )}
 
-      {ready ? (
+      {showInfo ? (
+        <Landing onEnter={enterDashboard} enterLabel={enterLabel} />
+      ) : ready ? (
         <AppShell route={route} param={param} navigate={navigate} />
       ) : (
         <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg">

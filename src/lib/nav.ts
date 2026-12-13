@@ -10,6 +10,7 @@ import {
   FolderKanban,
   GraduationCap,
   LayoutDashboard,
+  LibraryBig,
   NotebookPen,
   Settings,
   Table2,
@@ -26,6 +27,7 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { key: 'overview', label: 'Overview', icon: LayoutDashboard, short: 'Home' },
+  { key: 'revision', label: 'Revision Hub', icon: LibraryBig, short: 'Revise' },
   { key: 'attendance', label: 'Attendance', icon: CalendarCheck, short: 'Attend' },
   { key: 'tasks', label: 'Tasks & Assignments', icon: ClipboardList, short: 'Tasks' },
   { key: 'calendar', label: 'Calendar & Events', icon: CalendarDays, short: 'Calendar' },

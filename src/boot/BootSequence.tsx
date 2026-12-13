@@ -106,7 +106,7 @@ export function BootSequence({
   return (
     <div
       className={cx(
-        'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-[#090A0F] text-[#EDEDF2]',
+        'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-[#0B0D0F] text-[#F1F0E9]',
         leaving && (reduced ? 'boot-fade-out' : 'boot-leave'),
       )}
       role="dialog"
@@ -118,7 +118,7 @@ export function BootSequence({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 70% 45% at 50% -5%, rgb(214 168 79 / 0.16), transparent 70%), radial-gradient(ellipse 55% 40% at 50% 105%, rgb(214 168 79 / 0.07), transparent 70%)',
+            'radial-gradient(ellipse 70% 45% at 50% -5%, rgb(214 163 77 / 0.16), transparent 70%), radial-gradient(ellipse 55% 40% at 50% 105%, rgb(214 163 77 / 0.07), transparent 70%)',
         }}
         aria-hidden
       />
@@ -126,7 +126,7 @@ export function BootSequence({
         className="pointer-events-none absolute inset-0 opacity-[0.5]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgb(214 168 79 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(214 168 79 / 0.05) 1px, transparent 1px)',
+            'linear-gradient(to right, rgb(214 163 77 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(214 163 77 / 0.05) 1px, transparent 1px)',
           backgroundSize: '56px 56px',
           maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 85%)',
         }}
@@ -135,13 +135,13 @@ export function BootSequence({
 
       {/* Top bar */}
       <div className="relative flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
-        <span className="font-mono text-[10px] tracking-[0.28em] text-[#A1A1AA]">
-          CAMPUS//OS <span className="text-[#D6A84F]">V1.0</span>
+        <span className="font-mono text-[10px] tracking-[0.28em] text-[#A0A8B0]">
+          CAMPUS//OS <span className="text-[#D6A34D]">V1.0</span>
         </span>
         <button
           type="button"
           onClick={finish}
-          className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#A1A1AA] transition-colors hover:border-[#D6A84F]/40 hover:text-[#EDEDF2] focus-visible:outline-[#D6A84F]"
+          className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#A0A8B0] transition-colors hover:border-[#D6A34D]/40 hover:text-[#F1F0E9] focus-visible:outline-[#D6A34D]"
         >
           SKIP INTRO
         </button>
@@ -150,28 +150,28 @@ export function BootSequence({
       {/* Identity */}
       <div className="relative flex flex-1 flex-col items-center justify-center px-6 pb-16 pt-10 text-center">
         <div className={cx('w-full max-w-2xl', !reduced && 'boot-rise')}>
-          <p className="font-mono text-[10px] tracking-[0.34em] text-[#D6A84F]/80">
+          <p className="font-mono text-[10px] tracking-[0.34em] text-[#D6A34D]/80">
             ACADEMIC OPERATING SYSTEM
           </p>
 
           <div className="relative mt-5 inline-block overflow-hidden">
             <h1 className="text-[clamp(2.4rem,9vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
-              CAMPUS<span className="text-[#D6A84F]">//</span>OS
+              CAMPUS<span className="text-[#D6A34D]">//</span>OS
             </h1>
             {!reduced && (
               <span
-                className="boot-sweep pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#D6A84F]/45 to-transparent"
+                className="boot-sweep pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#D6A34D]/45 to-transparent"
                 aria-hidden
               />
             )}
           </div>
 
-          <div className="mx-auto mt-6 h-px w-40 bg-gradient-to-r from-transparent via-[#D6A84F]/60 to-transparent" />
+          <div className="mx-auto mt-6 h-px w-40 bg-gradient-to-r from-transparent via-[#D6A34D]/60 to-transparent" />
 
-          <p className="mt-6 font-mono text-[11px] tracking-[0.3em] text-[#A1A1AA] sm:text-xs">
+          <p className="mt-6 font-mono text-[11px] tracking-[0.3em] text-[#A0A8B0] sm:text-xs">
             YOUR PERSONAL ACADEMIC COMMAND CENTRE
           </p>
-          <p className="mt-3 text-sm text-[#8b8b95]">
+          <p className="mt-3 text-sm text-[#707A84]">
             Everything academic. One system.
           </p>
         </div>
@@ -184,36 +184,36 @@ export function BootSequence({
                 key={line}
                 className={cx(
                   'flex items-baseline gap-2.5 font-mono text-[11px] tracking-[0.06em]',
-                  index === LINES.length - 1 && !readyShown ? 'text-[#EDEDF2]' : 'text-[#A1A1AA]',
+                  index === LINES.length - 1 && !readyShown ? 'text-[#F1F0E9]' : 'text-[#A0A8B0]',
                   !reduced && 'boot-line',
                 )}
               >
-                <span className="text-[#D6A84F]/70">›</span>
+                <span className="text-[#D6A34D]/70">›</span>
                 <span className="flex-1">{line}</span>
-                <span className="text-[#D6A84F]/50">OK</span>
+                <span className="text-[#D6A34D]/50">OK</span>
               </li>
             ))}
             {readyShown && (
               <li
                 className={cx(
-                  'flex items-baseline gap-2.5 pt-1 font-mono text-[11px] tracking-[0.14em] text-[#D6A84F]',
+                  'flex items-baseline gap-2.5 pt-1 font-mono text-[11px] tracking-[0.14em] text-[#D6A34D]',
                   !reduced && 'boot-line',
                 )}
               >
                 <span aria-hidden>›</span>
                 <span className="flex-1">SYSTEM READY</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D6A84F]" aria-hidden />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6A34D]" aria-hidden />
               </li>
             )}
             {!readyShown && error && (
-              <li className="flex items-baseline gap-2.5 font-mono text-[11px] text-[#fb7185]">
+              <li className="flex items-baseline gap-2.5 font-mono text-[11px] text-[#DF7777]">
                 <span aria-hidden>›</span>
                 <span>Local storage problem: {error}</span>
               </li>
             )}
             {!readyShown && !ready && !error && (shown >= LINES.length || slow) && (
-              <li className="flex items-baseline gap-2.5 font-mono text-[11px] text-[#A1A1AA]">
-                <span className="text-[#D6A84F]/70">›</span>
+              <li className="flex items-baseline gap-2.5 font-mono text-[11px] text-[#A0A8B0]">
+                <span className="text-[#D6A34D]/70">›</span>
                 <span>Waiting for local records…</span>
               </li>
             )}
@@ -223,11 +223,11 @@ export function BootSequence({
           <div className="mt-5">
             <div className="h-px w-full bg-white/10">
               <div
-                className="h-px bg-[#D6A84F] transition-[width] duration-500 ease-out"
+                className="h-px bg-[#D6A34D] transition-[width] duration-500 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="mt-2 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-[#6b6b74]">
+            <div className="mt-2 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-[#707A84]">
               <span>{readyShown ? 'READY' : 'BOOTING'}</span>
               <span>{progress.toString().padStart(3, '0')}%</span>
             </div>
@@ -236,7 +236,7 @@ export function BootSequence({
       </div>
 
       {/* Footer */}
-      <div className="relative flex items-center justify-between px-5 pb-5 font-mono text-[10px] tracking-[0.2em] text-[#6b6b74] sm:px-8 sm:pb-7">
+      <div className="relative flex items-center justify-between px-5 pb-5 font-mono text-[10px] tracking-[0.2em] text-[#707A84] sm:px-8 sm:pb-7">
         <span>LOCAL WORKSPACE</span>
         <span className="hidden sm:block">NO ACCOUNT · NO NETWORK CALLS</span>
         <span>{new Date().getFullYear()}</span>

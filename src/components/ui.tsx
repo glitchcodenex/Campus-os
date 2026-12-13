@@ -19,10 +19,10 @@ type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'subtle'
 
 const buttonStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-[#0b0c12] hover:brightness-110 active:brightness-95 font-semibold shadow-[0_1px_0_rgba(255,255,255,0.25)_inset]',
-  secondary: 'bg-surface-2 text-fg border border-line hover:border-line-strong hover:bg-raised',
+    'bg-accent text-[#0B0D0F] hover:bg-accent-hover font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.35)]',
+  secondary: 'bg-surface-2 text-fg border border-line-strong hover:border-muted/40 hover:bg-raised',
   ghost: 'text-muted hover:text-fg hover:bg-surface-2',
-  danger: 'bg-bad/12 text-bad border border-bad/30 hover:bg-bad/20',
+  danger: 'bg-bad/10 text-bad border border-bad/30 hover:bg-bad/20',
   subtle: 'bg-accent-soft text-accent hover:bg-accent/20',
 }
 
@@ -81,7 +81,7 @@ export function IconButton({
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cx('rounded-2xl border border-line bg-surface', className)}>{children}</div>
+    <div className={cx('rounded-2xl border border-line bg-surface-2', className)}>{children}</div>
   )
 }
 
@@ -164,7 +164,8 @@ const tones = {
   ok: 'bg-ok/10 text-ok border-ok/25',
   warn: 'bg-warn/10 text-warn border-warn/25',
   bad: 'bg-bad/10 text-bad border-bad/25',
-  violet: 'bg-accent-2/10 text-accent-2 border-accent-2/25',
+  cool: 'bg-accent-2/10 text-accent-2 border-accent-2/25',
+  // 'cool' is the secondary series: slate, never purple.
 } as const
 
 export type Tone = keyof typeof tones
@@ -204,7 +205,7 @@ export function Progress({
 }) {
   const safe = Math.max(0, Math.min(100, Number.isFinite(value) ? value : 0))
   const auto: Tone = safe >= 75 ? 'ok' : safe >= 50 ? 'warn' : 'bad'
-  const color = { ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad', accent: 'bg-accent', neutral: 'bg-muted', violet: 'bg-accent-2' }[
+  const color = { ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad', accent: 'bg-accent', neutral: 'bg-muted', cool: 'bg-accent-2' }[
     tone ?? auto
   ]
   return (
@@ -370,13 +371,13 @@ export function Toggle({
         onClick={() => onChange(!checked)}
         className={cx(
           'relative h-6 w-11 shrink-0 rounded-full border transition-colors disabled:opacity-50',
-          checked ? 'border-accent/50 bg-accent/70' : 'border-line bg-surface-2',
+          checked ? 'border-accent/60 bg-accent/80' : 'border-line-strong bg-surface-2',
         )}
       >
         <span
           className={cx(
             'absolute top-1/2 h-4 w-4 -translate-y-1/2 rounded-full transition-transform',
-            checked ? 'left-6 bg-[#0b0c12]' : 'left-1 bg-muted',
+            checked ? 'left-6 bg-[#0B0D0F]' : 'left-1 bg-faint',
           )}
         />
       </button>
@@ -409,7 +410,7 @@ export function Tabs<T extends string>({
           onClick={() => onChange(item.key)}
           className={cx(
             'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-            value === item.key ? 'bg-surface text-fg shadow-sm' : 'text-muted hover:text-fg',
+            value === item.key ? 'bg-raised text-fg shadow-sm' : 'text-muted hover:text-fg',
           )}
         >
           {item.label}
@@ -464,7 +465,7 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         className={cx(
-          'relative flex max-h-[92dvh] w-full animate-fade-up flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:rounded-2xl',
+          'relative flex max-h-[92dvh] w-full animate-fade-up flex-col overflow-hidden rounded-t-2xl border border-line-strong bg-surface-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] sm:rounded-2xl',
           size === 'lg' ? 'sm:max-w-3xl' : size === 'sm' ? 'sm:max-w-md' : 'sm:max-w-xl',
         )}
       >
@@ -479,7 +480,7 @@ export function Modal({
         </div>
         <div className="scroll-thin flex-1 overflow-y-auto px-5 py-5">{children}</div>
         {footer && (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-line bg-surface-2 px-5 py-3">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-line bg-raised/60 px-5 py-3">
             {footer}
           </div>
         )}
@@ -550,8 +551,8 @@ export function StatCard({
     <Tag
       {...(onClick ? { type: 'button' as const, onClick } : {})}
       className={cx(
-        'group relative flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 text-left transition-colors',
-        onClick && 'hover:border-line-strong hover:bg-surface-2',
+        'group relative flex flex-col gap-3 rounded-2xl border border-line bg-surface-2 p-4 text-left transition-colors',
+        onClick && 'hover:border-line-strong hover:bg-raised',
       )}
     >
       <div className="flex items-center justify-between gap-2">

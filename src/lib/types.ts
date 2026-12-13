@@ -30,6 +30,72 @@ export interface SubjectModule extends Base {
   description?: string
   order: number
   completed: boolean
+  /** Active revision cycle for this module. */
+  cycle?: RevisionCycle
+  /** Free-form revision notes for the module. */
+  notes?: string
+}
+
+/** REVISION//HUB ------------------------------------------------------------ */
+export type RevisionCycle = 'first' | 'second' | 'final'
+export type RevisionResourceCategory = 'Question Bank' | 'Notes' | 'Previous Papers' | 'Other'
+export type RevisionTaskStatus = 'Planned' | 'Completed'
+
+export interface RevisionTopic extends Base {
+  moduleId: ID
+  text: string
+  order: number
+  /** Completion timestamp per revision cycle. Local time, in ms. */
+  marks: Partial<Record<RevisionCycle, number>>
+}
+
+export interface RevisionResource extends Base {
+  moduleId: ID
+  title: string
+  url: string
+  description?: string
+  category: RevisionResourceCategory
+}
+
+export interface RevisionTask extends Base {
+  title: string
+  subjectId?: ID
+  moduleId?: ID
+  topicIds: ID[]
+  /** Local calendar date, YYYY-MM-DD. */
+  date: string
+  priority: Priority
+  /** Optional planned minutes. */
+  duration?: number
+  status: RevisionTaskStatus
+  notes?: string
+  completedAt?: number
+}
+
+export interface RevisionSession extends Base {
+  subjectId?: ID
+  moduleId?: ID
+  topicIds: ID[]
+  cycle: RevisionCycle
+  /** Local calendar date when the session was completed. */
+  date: string
+  startedAt: number
+  endedAt?: number
+  durationMin?: number
+  notes?: string
+  completed: boolean
+  /** Set when the session came from completing a planner task. */
+  taskId?: ID
+}
+
+/** Snapshot of a cycle before it was reset, so history is never lost. */
+export interface RevisionCycleRecord extends Base {
+  moduleId: ID
+  cycle: RevisionCycle
+  moduleTitle: string
+  done: number
+  total: number
+  kind: 'reset' | 'completed'
 }
 
 export interface AttendanceSession extends Base {
@@ -267,6 +333,7 @@ export interface DashboardWidgets {
   projects: boolean
   events: boolean
   recent: boolean
+  revision: boolean
 }
 
 export interface NotifyPrefs {
@@ -289,6 +356,8 @@ export interface AppSettings {
   academicYear: string
   semester: string
   attendanceTarget: number
+  /** Topics to revise per day. Drives today's revision progress. */
+  revisionTarget: number
   theme: 'dark' | 'light'
   widgets: DashboardWidgets
   notify: NotifyPrefs

@@ -249,7 +249,7 @@ export function SubjectsPage({ navigate, param }: PageProps) {
               sub: `${exams.length} exams · ${labs.length} labs`,
             },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-line bg-surface p-4">
+            <div key={stat.label} className="rounded-2xl border border-line bg-surface-2 p-4">
               <p className="mono-label">{stat.label}</p>
               <p className="mt-1.5 text-xl font-semibold tabular-nums">{stat.value}</p>
               <p className="mt-0.5 text-[11px] text-muted">{stat.sub}</p>
@@ -438,7 +438,7 @@ export function SubjectsPage({ navigate, param }: PageProps) {
                   <li key={exam.id} className="flex items-center gap-2 px-4 py-2">
                     <span className="min-w-0 flex-1 truncate text-xs">{exam.type}</span>
                     <span className="font-mono text-[10px] text-faint">{fmtDate(exam.date, false)}</span>
-                    <Badge tone={exam.result ? 'ok' : 'violet'}>
+                    <Badge tone={exam.result ? 'ok' : 'cool'}>
                       {exam.result ? `${exam.result.marks}/${exam.result.max}` : `${exam.prep}% prep`}
                     </Badge>
                   </li>

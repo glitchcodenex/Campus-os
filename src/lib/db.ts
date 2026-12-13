@@ -13,6 +13,11 @@ import type {
   LearningRecord,
   Milestone,
   Project,
+  RevisionCycleRecord,
+  RevisionResource,
+  RevisionSession,
+  RevisionTask,
+  RevisionTopic,
   StoredFile,
   Subject,
   SubjectModule,
@@ -44,6 +49,11 @@ export class CampusDB extends Dexie {
   documents!: Table<DocumentMeta, string>
   logs!: Table<DailyLog, string>
   notifications!: Table<AppNotification, string>
+  revisionTopics!: Table<RevisionTopic, string>
+  revisionResources!: Table<RevisionResource, string>
+  revisionTasks!: Table<RevisionTask, string>
+  revisionSessions!: Table<RevisionSession, string>
+  revisionCycles!: Table<RevisionCycleRecord, string>
   files!: Table<StoredFile, string>
   kv!: Table<KV, string>
 
@@ -80,6 +90,14 @@ export class CampusDB extends Dexie {
             if (!Array.isArray(row.links)) row.links = []
           })
       })
+    // v3 — REVISION//HUB tables. Existing records are untouched.
+    this.version(3).stores({
+      revisionTopics: 'id, moduleId, order',
+      revisionResources: 'id, moduleId, category',
+      revisionTasks: 'id, subjectId, moduleId, date, status',
+      revisionSessions: 'id, subjectId, moduleId, date, completed',
+      revisionCycles: 'id, moduleId, cycle',
+    })
   }
 }
 
@@ -95,6 +113,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   academicYear: '',
   semester: '',
   attendanceTarget: 75,
+  revisionTarget: 3,
   theme: 'dark',
   widgets: {
     stats: true,
@@ -106,6 +125,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     projects: true,
     events: true,
     recent: true,
+    revision: true,
   },
   notify: { deadlines: true, exams: true, events: true, attendance: true, lr: true, milestones: true },
   browserNotifications: false,

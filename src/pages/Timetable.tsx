@@ -198,7 +198,7 @@ export function TimetablePage({ navigate }: PageProps) {
                         {[session.room, session.faculty].filter(Boolean).join(' · ') || session.kind}
                       </p>
                     </div>
-                    <Badge tone={session.kind === 'Break' ? 'neutral' : session.kind === 'Lab' ? 'violet' : 'accent'}>
+                    <Badge tone={session.kind === 'Break' ? 'neutral' : session.kind === 'Lab' ? 'cool' : 'accent'}>
                       {session.kind === 'Break' ? <Coffee size={10} /> : session.kind}
                     </Badge>
                     <IconButton label="Edit session" onClick={() => openEdit(session)}>
@@ -445,7 +445,7 @@ function DayColumn({
             <li
               key={session.id}
               className={cx(
-                'group rounded-lg border border-line bg-surface p-1.5',
+                'group rounded-lg border border-line bg-surface-2 p-1.5',
                 session.kind === 'Break' && 'border-dashed bg-transparent',
               )}
             >

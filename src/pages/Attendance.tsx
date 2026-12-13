@@ -381,7 +381,7 @@ export function AttendancePage({ navigate }: PageProps) {
           })}
 
           {overall.conducted > 0 && (
-            <div className="flex items-start gap-2 rounded-xl border border-line bg-surface p-3 text-[11px] leading-relaxed text-muted">
+            <div className="flex items-start gap-2 rounded-xl border border-line bg-surface-2 p-3 text-[11px] leading-relaxed text-muted">
               <Info size={14} className="mt-0.5 shrink-0 text-accent" />
               <p>
                 Assumption: every future class counts the same as a past one, and no classes are cancelled.

@@ -8,7 +8,7 @@ const toneFor = (type: string) => {
   if (type === 'overdue') return 'bad'
   if (type === 'deadline' || type === 'exam') return 'warn'
   if (type === 'attendance') return 'bad'
-  if (type === 'lr' || type === 'milestone') return 'violet'
+  if (type === 'lr' || type === 'milestone') return 'cool'
   return 'accent'
 }
 
@@ -46,7 +46,7 @@ export function NotificationBell({ navigate }: { navigate: (to: string) => void 
       >
         {unread ? <BellRing size={17} /> : <Bell size={17} />}
         {unread > 0 && (
-          <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-mono text-[10px] font-semibold text-[#0b0c12]">
+          <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-mono text-[10px] font-semibold text-[#0B0D0F]">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
@@ -55,7 +55,7 @@ export function NotificationBell({ navigate }: { navigate: (to: string) => void 
       {open && (
         <>
           <div className="fixed inset-0 z-30 sm:hidden" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-11 z-40 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
+          <div className="absolute right-0 top-11 z-40 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl">
             <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
               <div>
                 <p className="text-sm font-semibold">Notifications</p>

@@ -195,7 +195,7 @@ export function ExamsPage({ navigate }: PageProps) {
           value={upcoming[0] ? countdown(upcoming[0].date) : '—'}
           sub={upcoming[0] ? `${subjectName(upcoming[0].subjectId)} · ${fmtDate(upcoming[0].date)}` : 'Nothing scheduled'}
           icon={Hourglass}
-          tone="violet"
+          tone="cool"
         />
         <StatCard
           label="Average preparation"
@@ -254,7 +254,7 @@ export function ExamsPage({ navigate }: PageProps) {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm font-semibold">{subjectName(exam.subjectId)}</h3>
-                        <Badge tone="violet">{exam.type}</Badge>
+                        <Badge tone="cool">{exam.type}</Badge>
                         {exam.result ? (
                           <Badge tone="ok">
                             {exam.result.marks}/{exam.result.max}
@@ -305,7 +305,7 @@ export function ExamsPage({ navigate }: PageProps) {
                       <span className="text-faint">Preparation</span>
                       <span className="font-mono text-muted">{exam.prep}%</span>
                     </div>
-                    <Progress value={exam.prep} tone="violet" />
+                    <Progress value={exam.prep} tone="cool" />
                   </div>
 
                   {exam.revision.length > 0 && (

@@ -30,6 +30,7 @@ import {
   cx,
 } from '../components/ui'
 import { attendanceTone, isDoneTask, isOpenTask, overallAttendance, subjectAttendance } from '../lib/calc'
+import { RevisionWidget } from '../components/RevisionWidget'
 import type { DashboardWidgets } from '../lib/types'
 import { useApp } from '../lib/store'
 import type { PageProps } from '../lib/router'
@@ -45,6 +46,7 @@ const WIDGET_LABELS: Record<keyof DashboardWidgets, string> = {
   projects: 'Active projects',
   events: 'Upcoming events',
   recent: 'Recently completed',
+  revision: 'Revision hub',
 }
 
 export function OverviewPage({ navigate }: PageProps) {
@@ -169,7 +171,7 @@ export function OverviewPage({ navigate }: PageProps) {
             value={exams.length}
             sub={nextExam ? `${subjectName(nextExam.subjectId)} · ${relDays(nextExam.date)}` : 'No exams scheduled'}
             icon={GraduationCap}
-            tone="violet"
+            tone="cool"
             onClick={() => navigate('exams')}
           />
           <StatCard
@@ -188,6 +190,8 @@ export function OverviewPage({ navigate }: PageProps) {
 
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">
+          {widgets.revision && <RevisionWidget navigate={navigate} />}
+
           {widgets.priorities && (
             <Card>
               <CardHeader
@@ -340,7 +344,7 @@ export function OverviewPage({ navigate }: PageProps) {
                           {[session.room, session.faculty].filter(Boolean).join(' · ') || session.kind}
                         </p>
                       </div>
-                      <Badge tone={session.kind === 'Break' ? 'neutral' : session.kind === 'Lab' ? 'violet' : 'accent'}>
+                      <Badge tone={session.kind === 'Break' ? 'neutral' : session.kind === 'Lab' ? 'cool' : 'accent'}>
                         {session.kind}
                       </Badge>
                     </li>
@@ -368,9 +372,9 @@ export function OverviewPage({ navigate }: PageProps) {
                             {exam.type} · {fmtDate(exam.date)}
                           </p>
                         </div>
-                        <Badge tone="violet">{countdown(exam.date)}</Badge>
+                        <Badge tone="cool">{countdown(exam.date)}</Badge>
                       </div>
-                      <Progress value={exam.prep} className="mt-2" tone="violet" showLabel />
+                      <Progress value={exam.prep} className="mt-2" tone="cool" showLabel />
                     </li>
                   ))}
                 </ul>

@@ -64,7 +64,7 @@ const TYPES: EventType[] = [
 ]
 
 const toneFor = (type: string): Tone => {
-  if (type === 'Examination') return 'violet'
+  if (type === 'Examination') return 'cool'
   if (type === 'Assignment Deadline') return 'warn'
   if (type === 'Project Milestone') return 'accent'
   if (type === 'Hackathon' || type === 'Competition') return 'ok'
@@ -73,7 +73,7 @@ const toneFor = (type: string): Tone => {
 }
 
 const dotFor: Record<string, string> = {
-  violet: 'bg-accent-2',
+  cool: 'bg-accent-2',
   warn: 'bg-warn',
   accent: 'bg-accent',
   ok: 'bg-ok',
@@ -170,7 +170,7 @@ export function CalendarPage({ navigate }: PageProps) {
           type: 'Examination',
           source: 'exam',
           route: 'exams',
-          tone: 'violet',
+          tone: 'cool',
         })
       }
     }
@@ -377,7 +377,7 @@ export function CalendarPage({ navigate }: PageProps) {
                         className={cx(
                           'font-mono text-[10px]',
                           day === today()
-                            ? 'flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[9px] font-semibold text-[#0b0c12]'
+                            ? 'flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[9px] font-semibold text-[#0B0D0F]'
                             : 'text-muted',
                         )}
                       >
@@ -448,7 +448,7 @@ export function CalendarPage({ navigate }: PageProps) {
                   <span
                     className={cx(
                       'font-mono text-[10px]',
-                      day === today() ? 'rounded-full bg-accent px-1.5 text-[#0b0c12]' : 'text-muted',
+                      day === today() ? 'rounded-full bg-accent px-1.5 text-[#0B0D0F]' : 'text-muted',
                     )}
                   >
                     {fromISO(day).getDate()}

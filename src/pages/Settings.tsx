@@ -12,7 +12,6 @@ import {
   Save,
   ShieldCheck,
   Sparkles,
-  Sun,
   Trash2,
   Upload,
   User,
@@ -28,7 +27,6 @@ import {
   Input,
   PageHeader,
   Toggle,
-  cx,
 } from '../components/ui'
 import { requestBootReplay } from '../boot/session'
 import type { PageProps } from '../lib/router'
@@ -94,6 +92,7 @@ const WIDGET_LABELS: Record<keyof DashboardWidgets, string> = {
   projects: 'Active projects',
   events: 'Upcoming events',
   recent: 'Recently completed',
+  revision: 'Revision hub',
 }
 
 const NOTIFY_LABELS: Record<keyof NotifyPrefs, string> = {
@@ -341,27 +340,18 @@ export function SettingsPage({ navigate }: PageProps) {
         </Card>
 
         <Card>
-          <CardHeader icon={Palette} title="Appearance" subtitle="Both themes keep the same layout and data." />
-          <div className="grid gap-2 p-4 sm:grid-cols-2">
-            {(
-              [
-                { key: 'dark', label: 'Midnight (dark)', icon: Moon },
-                { key: 'light', label: 'Daylight (light)', icon: Sun },
-              ] as const
-            ).map((option) => (
-              <button
-                key={option.key}
-                type="button"
-                onClick={() => saveSettings({ theme: option.key })}
-                className={cx(
-                  'flex items-center gap-2.5 rounded-xl border p-3 text-left transition-colors',
-                  settings.theme === option.key ? 'border-accent/50 bg-accent-soft' : 'border-line hover:bg-surface-2',
-                )}
-              >
-                <option.icon size={15} className={settings.theme === option.key ? 'text-accent' : 'text-faint'} />
-                <span className="text-xs">{option.label}</span>
-              </button>
-            ))}
+          <CardHeader icon={Palette} title="Appearance" subtitle="CAMPUS//OS is dark only." />
+          <div className="flex items-center gap-3 p-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent-soft text-accent">
+              <Moon size={16} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-medium">Obsidian × Amber</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                Deep graphite surfaces with one amber accent for active states, progress and primary
+                actions. Light mode is not part of this design.
+              </p>
+            </div>
           </div>
         </Card>
 
@@ -498,6 +488,10 @@ export function SettingsPage({ navigate }: PageProps) {
           setSaved('All academic records were erased.')
         }}
       />
+
+      <p className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
+        CAMPUS//OS V1.0 · OBSIDIAN × AMBER · BUILT FOR ACADEMIC PRECISION
+      </p>
 
       <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-faint">
         <Info size={12} /> Need the startup sequence again? Use “Replay boot intro” at the top. The full

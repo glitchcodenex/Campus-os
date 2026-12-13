@@ -11,6 +11,11 @@ import type {
   LearningRecord,
   Milestone,
   Project,
+  RevisionCycleRecord,
+  RevisionResource,
+  RevisionSession,
+  RevisionTask,
+  RevisionTopic,
   Subject,
   SubjectModule,
   TimetableSession,
@@ -32,6 +37,11 @@ export interface DataMap {
   documents: DocumentMeta
   logs: DailyLog
   notifications: AppNotification
+  revisionTopics: RevisionTopic
+  revisionResources: RevisionResource
+  revisionTasks: RevisionTask
+  revisionSessions: RevisionSession
+  revisionCycles: RevisionCycleRecord
 }
 
 export type DataState = { [K in keyof DataMap]: DataMap[K][] }
@@ -53,6 +63,11 @@ export const TABLES: TableKey[] = [
   'documents',
   'logs',
   'notifications',
+  'revisionTopics',
+  'revisionResources',
+  'revisionTasks',
+  'revisionSessions',
+  'revisionCycles',
 ]
 
 export const EMPTY_DATA: DataState = {
@@ -71,4 +86,9 @@ export const EMPTY_DATA: DataState = {
   documents: [],
   logs: [],
   notifications: [],
+  revisionTopics: [],
+  revisionResources: [],
+  revisionTasks: [],
+  revisionSessions: [],
+  revisionCycles: [],
 }

@@ -156,7 +156,7 @@ export function LabsPage({ navigate }: PageProps) {
           { label: 'Viva pending', value: data.labs.filter((l) => !l.vivaReady).length, sub: 'Preparation not done' },
           { label: 'Submitted', value: data.labs.filter((l) => l.submitted).length, sub: 'Handed to faculty' },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-2xl border border-line bg-surface p-4">
+          <div key={stat.label} className="rounded-2xl border border-line bg-surface-2 p-4">
             <p className="mono-label">{stat.label}</p>
             <p className="mt-1.5 text-xl font-semibold tabular-nums">{stat.value}</p>
             <p className="mt-0.5 text-[11px] text-muted">{stat.sub}</p>

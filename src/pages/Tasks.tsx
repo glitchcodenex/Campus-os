@@ -233,10 +233,10 @@ export function TasksPage({ navigate }: PageProps) {
         {[
           { label: 'Open', value: open.length, sub: `${overdue.length} overdue`, tone: overdue.length ? 'bad' : 'accent' },
           { label: 'Completed', value: done.length, sub: 'Completed or submitted', tone: 'ok' },
-          { label: 'Completion rate', value: `${Math.round(completion)}%`, sub: 'Of all recorded work', tone: 'violet' },
+          { label: 'Completion rate', value: `${Math.round(completion)}%`, sub: 'Of all recorded work', tone: 'cool' },
           { label: 'Due this week', value: open.filter((t) => daysUntil(t.deadline) >= 0 && daysUntil(t.deadline) <= 7).length, sub: 'Next 7 days', tone: 'warn' },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-2xl border border-line bg-surface p-4">
+          <div key={stat.label} className="rounded-2xl border border-line bg-surface-2 p-4">
             <p className="mono-label">{stat.label}</p>
             <p className="mt-1.5 text-2xl font-semibold tabular-nums">{stat.value}</p>
             <p className="mt-0.5 text-[11px] text-muted">{stat.sub}</p>
@@ -351,7 +351,7 @@ export function TasksPage({ navigate }: PageProps) {
                           onDragStart={() => setDragging(task.id)}
                           onDragEnd={() => setDragging(null)}
                           className={cx(
-                            'cursor-grab rounded-xl border border-line bg-surface p-3 transition-colors hover:border-line-strong active:cursor-grabbing',
+                            'cursor-grab rounded-xl border border-line bg-surface-2 p-3 transition-colors hover:border-line-strong active:cursor-grabbing',
                             dragging === task.id && 'opacity-50',
                           )}
                         >

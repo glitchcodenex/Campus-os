@@ -13,7 +13,7 @@ no external services.
 bun install
 bun run dev         # http://localhost:3000 (Vite + the Worker in workerd)
 bun run typecheck   # tsc --noEmit
-bun run test        # DOM smoke test in jsdom (25 checks)
+bun run test        # DOM smoke test in jsdom (27 checks)
 bun run build       # dist/client (assets) + dist/campus_os/index.js (Worker)
 bun run build:pages # dist-pages (relative paths, for GitHub Pages)
 ```
@@ -34,7 +34,7 @@ See [DEPLOY.md](DEPLOY.md) to publish with GitHub Pages.
 | Path | Purpose |
 | --- | --- |
 | `src/boot/BootSequence.tsx` | Cinematic startup sequence (once per browser session) |
-| `src/landing/Landing.tsx` | Long-form introduction page at `#/intro` |
+| `src/landing/Landing.tsx` | Information screen after the intro, also at `#/intro` |
 | `src/components/Shell.tsx` | Sidebar, top bar, mobile navigation, page routing |
 | `src/lib/db.ts` | Dexie schema and settings defaults |
 | `src/lib/store.tsx` | Data provider, CRUD, notifications, backup and restore |
@@ -44,11 +44,17 @@ See [DEPLOY.md](DEPLOY.md) to publish with GitHub Pages.
 
 ## Start-up experience
 
-The app opens with a short boot sequence: the brand fades in, the workspace
-initialises, and the final `SYSTEM READY` line appears only when the local
-records have loaded. It runs once per browser session, can be skipped with
-`SKIP INTRO` or Escape, and can be replayed from Settings. A direct link such as
-`#/settings` still opens Settings straight after the sequence. With
+The start-up has three steps:
+
+1. **Intro.** The brand fades in, the workspace initialises, and the final
+   `SYSTEM READY` line appears only when the local records have loaded.
+2. **Information.** The introduction screen explains the modules and the
+   local-first storage.
+3. **Dashboard.** `ENTER DASHBOARD` opens the workspace.
+
+Steps 1 and 2 run once per browser session. The intro can be skipped with
+`SKIP INTRO` or Escape, and it can be played again from Settings. A direct link
+such as `#/settings` skips both steps and opens Settings at once. With
 `prefers-reduced-motion` the sequence shows its final frame and hands over in
 under a second.
 

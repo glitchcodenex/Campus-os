@@ -5,9 +5,7 @@ import {
   Command,
   LayoutGrid,
   Menu,
-  Moon,
   Search,
-  Sun,
   WifiOff,
   X,
 } from 'lucide-react'
@@ -33,10 +31,12 @@ import { AchievementsPage } from '../pages/Achievements'
 import { DocumentsPage } from '../pages/Documents'
 import { LogsPage } from '../pages/Logs'
 import { SettingsPage } from '../pages/Settings'
+import { RevisionPage } from '../pages/Revision'
 import type { PageProps } from '../lib/router'
 
 const PAGES: Record<string, (props: PageProps) => ReactElement> = {
   overview: OverviewPage,
+  revision: RevisionPage,
   attendance: AttendancePage,
   tasks: TasksPage,
   calendar: CalendarPage,
@@ -108,7 +108,7 @@ export function AppShell({
   param?: string
   navigate: (to: string) => void
 }) {
-  const { settings, saveSettings, data } = useApp()
+  const { settings, data } = useApp()
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('campus-os:sidebar') === '1')
   const [drawer, setDrawer] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -251,14 +251,6 @@ export function AppShell({
                 <kbd className="hidden items-center gap-0.5 rounded border border-line bg-surface-2 px-1 py-0.5 font-mono text-[10px] sm:flex">
                   <Command size={9} />K
                 </kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => saveSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
-                aria-label={`Switch to ${settings.theme === 'dark' ? 'light' : 'dark'} theme`}
-              >
-                {settings.theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
               </button>
               <NotificationBell navigate={navigate} />
               <div className="mx-1 hidden h-6 w-px bg-line sm:block" />

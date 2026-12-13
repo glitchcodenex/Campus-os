@@ -133,7 +133,7 @@ export function AchievementsPage({ navigate }: PageProps) {
           { label: 'Awards & competitions', value: data.achievements.filter((a) => a.category === 'Award' || a.category === 'Competition').length },
           { label: 'Workshops & hackathons', value: data.achievements.filter((a) => a.category === 'Workshop' || a.category === 'Hackathon').length },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-2xl border border-line bg-surface p-4">
+          <div key={stat.label} className="rounded-2xl border border-line bg-surface-2 p-4">
             <p className="mono-label">{stat.label}</p>
             <p className="mt-1.5 text-xl font-semibold tabular-nums">{stat.value}</p>
           </div>
@@ -201,7 +201,7 @@ export function AchievementsPage({ navigate }: PageProps) {
                 <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-muted">{item.description}</p>
               )}
               <div className="mt-auto flex items-center gap-2 pt-3">
-                <Badge tone="violet">{item.category}</Badge>
+                <Badge tone="cool">{item.category}</Badge>
                 {item.link && (
                   <a
                     href={item.link}

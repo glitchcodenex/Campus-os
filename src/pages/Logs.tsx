@@ -276,7 +276,7 @@ export function LogsPage({ navigate }: PageProps) {
                       <div className="mt-1.5 flex flex-wrap gap-1">
                         {log.assigned && <Badge tone="warn">Work assigned</Badge>}
                         {log.completed && <Badge tone="ok">Work completed</Badge>}
-                        {log.remember && <Badge tone="violet">Reminder</Badge>}
+                        {log.remember && <Badge tone="cool">Reminder</Badge>}
                       </div>
                     </button>
                     <div className="mt-1.5 flex items-center justify-between">

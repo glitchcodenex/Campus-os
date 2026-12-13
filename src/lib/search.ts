@@ -105,6 +105,39 @@ export function searchAll(data: DataState, rawQuery: string): { category: string
         })),
     },
     {
+      category: 'Revision modules',
+      hits: data.modules
+        .filter((m) => has(m.title, q) || has(m.description, q))
+        .map((m) => ({
+          category: 'Revision modules',
+          title: m.title,
+          sub: `${subjectName(m.subjectId) ?? 'No subject'} · module checklist`,
+          route: `revision/${m.id}`,
+        })),
+    },
+    {
+      category: 'Revision plans',
+      hits: data.revisionTasks
+        .filter((t) => has(t.title, q) || has(t.notes, q))
+        .map((t) => ({
+          category: 'Revision plans',
+          title: t.title,
+          sub: `${t.date} · ${t.priority}${t.subjectId ? ` · ${subjectName(t.subjectId)}` : ''}`,
+          route: 'revision',
+        })),
+    },
+    {
+      category: 'Revision resources',
+      hits: data.revisionResources
+        .filter((r) => has(r.title, q) || has(r.description, q) || has(r.url, q))
+        .map((r) => ({
+          category: 'Revision resources',
+          title: r.title,
+          sub: `${r.category} · ${data.modules.find((m) => m.id === r.moduleId)?.title ?? 'Module'}`,
+          route: 'revision',
+        })),
+    },
+    {
       category: 'Achievements',
       hits: data.achievements
         .filter((a) => has(a.title, q) || has(a.org, q))

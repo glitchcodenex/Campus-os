@@ -16,12 +16,10 @@ import {
   GraduationCap,
   LayoutDashboard,
   Lock,
-  Moon,
   NotebookPen,
   Settings,
   ShieldCheck,
   Sparkles,
-  Sun,
   Table2,
   Trophy,
   WifiOff,
@@ -89,7 +87,7 @@ const PREVIEW_TASKS = [
 const PREVIEW_BARS = [82, 91, 74, 96, 68, 88]
 
 export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLabel: string }) {
-  const { settings, saveSettings } = useApp()
+  const { settings } = useApp()
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -122,14 +120,6 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
             </a>
           </nav>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Toggle theme"
-              onClick={() => saveSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
-            >
-              {settings.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
             {settings.avatar && (
               <img
                 src={settings.avatar}
@@ -149,11 +139,8 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
         <section className="relative overflow-hidden px-4 pb-14 pt-10 sm:px-6 sm:pt-16">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             <LetterGlitch
-              key={settings.theme}
-              lightMode={settings.theme === 'light'}
-              glitchColors={
-                settings.theme === 'light' ? ['#5658e8', '#161a25'] : ['#8b93ff', '#eef0f7']
-              }
+              lightMode={false}
+              glitchColors={['#D6A34D', '#F1F0E9']}
               fontSize={14}
               spacing={1}
               density={0.62}
@@ -174,7 +161,7 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
           />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-muted">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-ok" />
                 PERSONAL ACADEMIC COMMAND CENTRE
               </span>
@@ -225,7 +212,7 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
               {FEATURES.map((feature, i) => (
                 <div
                   key={feature.title}
-                  className="animate-fade-up rounded-2xl border border-line bg-surface p-5"
+                  className="animate-fade-up rounded-2xl border border-line bg-surface-2 p-5"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
                   <span className="inline-flex rounded-xl border border-line bg-surface-2 p-2.5 text-accent">
@@ -256,7 +243,7 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
             </div>
             <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {MODULES.map((module) => (
-                <div key={module.name} className="group bg-surface p-4 transition-colors hover:bg-surface-2">
+                <div key={module.name} className="group bg-surface-2 p-4 transition-colors hover:bg-surface-2">
                   <div className="flex items-center gap-2.5">
                     <module.icon size={15} className="text-accent" />
                     <h3 className="text-sm font-medium">{module.name}</h3>
@@ -303,7 +290,7 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
                   body: 'Export every record and file as JSON, then import it back with duplicate handling.',
                 },
               ].map((item) => (
-                <li key={item.title} className="rounded-2xl border border-line bg-surface p-4">
+                <li key={item.title} className="rounded-2xl border border-line bg-surface-2 p-4">
                   <item.icon size={17} className="text-accent" />
                   <h3 className="mt-3 text-sm font-medium">{item.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.body}</p>
@@ -315,12 +302,12 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
 
         {/* CTA */}
         <section className="px-4 pb-16 sm:px-6">
-          <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface">
+          <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface-2">
             <div className="relative flex flex-col items-start gap-6 p-8 sm:p-12">
               <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden />
               <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-muted">
-                  <Zap size={11} className="text-accent" /> READY WHEN YOU ARE
+                                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-muted">
+                  <Zap size={11} className="text-accent" /> BUILT FOR ACADEMIC PRECISION
                 </span>
                 <h2 className="mt-4 max-w-xl text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
                   Don’t just attend college. Manage your entire academic journey.
@@ -348,7 +335,7 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
             <LogoMark size={22} />
             <div>
               <p className="text-xs font-medium">CAMPUS//OS</p>
-              <p className="text-[10px] text-faint">Your College Life. Organized. Tracked. Under Control.</p>
+              <p className="text-[10px] text-faint">Built for Academic Precision · OBSIDIAN × AMBER</p>
             </div>
           </div>
           <p className="flex items-center gap-1.5 text-[10px] text-faint">
@@ -364,7 +351,7 @@ function DashboardPreview() {
   return (
     <div className="relative">
       <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-accent-soft opacity-40 blur-2xl" aria-hidden />
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl">
         <div className="flex items-center gap-2 border-b border-line px-3 py-2">
           <span className="flex gap-1">
             <span className="h-2 w-2 rounded-full bg-line-strong" />
@@ -436,7 +423,7 @@ function DashboardPreview() {
                             ? 'bg-warn/15 text-warn'
                             : task.tone === 'accent'
                               ? 'bg-accent-soft text-accent'
-                              : 'bg-surface text-faint',
+                              : 'bg-surface-2 text-faint',
                         )}
                       >
                         {task.due}
