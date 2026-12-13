@@ -27,6 +27,7 @@ import {
   WifiOff,
   Zap,
 } from 'lucide-react'
+import LetterGlitch from '../components/LetterGlitch/LetterGlitch'
 import { Logo, LogoMark } from '../components/Logo'
 import { Button, cx, type IconType } from '../components/ui'
 import { useApp } from '../lib/store'
@@ -146,6 +147,25 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
       <main>
         {/* Hero */}
         <section className="relative overflow-hidden px-4 pb-14 pt-10 sm:px-6 sm:pt-16">
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            <LetterGlitch
+              key={settings.theme}
+              lightMode={settings.theme === 'light'}
+              glitchColors={
+                settings.theme === 'light' ? ['#5658e8', '#161a25'] : ['#8b93ff', '#eef0f7']
+              }
+              fontSize={14}
+              spacing={1}
+              density={0.62}
+              baseOpacity={0.13}
+              glitchAmount={0.4}
+              speed={0.9}
+              flow={0.45}
+              cursorRadius={170}
+              clickEffect="tear"
+              edgeFade={0.4}
+            />
+          </div>
           <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-60" aria-hidden />
           <div
             className="pointer-events-none absolute left-1/2 top-[-12rem] h-[26rem] w-[46rem] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
