@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { BootSequence } from './boot/BootSequence'
+import { REPLAY_BOOT_EVENT, bootedThisSession } from './boot/session'
 import { AppShell } from './components/Shell'
 import { LogoMark } from './components/Logo'
 import { useRoute } from './lib/router'
@@ -8,8 +10,8 @@ import { Landing } from './landing/Landing'
 export function App() {
   const { ready, settings, saveSettings, error } = useApp()
   const { route, param, navigate } = useRoute()
-  // The introduction opens on every page load; Enter takes you to the dashboard.
-  const [entered, setEntered] = useState(false)
+  // The boot plays once per browser session. Settings can ask for it again.
+  const [booting, setBooting] = useState(() => !bootedThisSession())
 
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme
@@ -17,27 +19,21 @@ export function App() {
     if (meta) meta.setAttribute('content', settings.theme === 'dark' ? '#0a0b10' : '#f4f5f9')
   }, [settings.theme])
 
-  const showIntro = !entered || route === 'intro'
+  useEffect(() => {
+    const replay = () => setBooting(true)
+    window.addEventListener(REPLAY_BOOT_EVENT, replay)
+    return () => window.removeEventListener(REPLAY_BOOT_EVENT, replay)
+  }, [])
 
-  if (!ready) {
-    return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg">
-        <LogoMark size={44} />
-        <p className="font-mono text-[11px] tracking-[0.2em] text-faint">LOADING LOCAL WORKSPACE</p>
-      </div>
-    )
-  }
-
-  if (showIntro) {
-    const visiting = settings.onboarded && route === 'intro'
+  // The long-form introduction page stays reachable at #/intro.
+  if (route === 'intro') {
     return (
       <Landing
         onEnter={() => {
           saveSettings({ onboarded: true })
-          setEntered(true)
           navigate('overview')
         }}
-        enterLabel={visiting ? 'BACK TO DASHBOARD' : 'ENTER YOUR CAMPUS'}
+        enterLabel="BACK TO DASHBOARD"
       />
     )
   }
@@ -49,7 +45,19 @@ export function App() {
           Local storage problem: {error}. Your data may not be saved.
         </div>
       )}
-      <AppShell route={route} param={param} navigate={navigate} />
+
+      {ready ? (
+        <AppShell route={route} param={param} navigate={navigate} />
+      ) : (
+        <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg">
+          <LogoMark size={44} />
+          <p className="font-mono text-[11px] tracking-[0.2em] text-faint">LOADING LOCAL WORKSPACE</p>
+        </div>
+      )}
+
+      {booting && (
+        <BootSequence ready={ready} error={error} onDone={() => setBooting(false)} />
+      )}
     </>
   )
 }

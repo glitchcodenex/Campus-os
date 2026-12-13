@@ -15,6 +15,7 @@ g.navigator = dom.window.navigator
 g.location = dom.window.location
 g.history = dom.window.history
 g.localStorage = dom.window.localStorage
+g.sessionStorage = dom.window.sessionStorage
 g.HTMLElement = dom.window.HTMLElement
 g.HTMLInputElement = dom.window.HTMLInputElement
 g.HTMLTextAreaElement = dom.window.HTMLTextAreaElement
@@ -97,11 +98,15 @@ const render = async () => {
 }
 
 await render()
-check('landing renders', await waitFor(() => text().includes('Take Control of')))
-check('landing shows modules', text().includes('Everything Your Academic Life Need'))
-
-await click('ENTER YOUR CAMPUS')
-check('entered dashboard', await waitFor(() => text().includes('Start your command centre')))
+check('boot sequence shows', await waitFor(() => text().includes('INITIALIZING CAMPUS//OS')))
+check(
+  'boot shows the brand and tagline',
+  text().includes('YOUR PERSONAL ACADEMIC COMMAND CENTRE') && text().includes('Everything academic. One system.'),
+)
+check('boot offers a way out', Boolean(Array.from(document.querySelectorAll('button')).find((b) => /skip intro/i.test(b.textContent ?? ''))))
+await click('SKIP INTRO')
+check('app is usable after the boot', await waitFor(() => text().includes('Start your command centre')))
+check('boot overlay is gone', !document.querySelector('[aria-label="CAMPUS//OS is starting"]'))
 
 // ---- Add a subject through the form ----
 await click('Subjects')
@@ -176,8 +181,7 @@ await React.act(async () => {
 await wait(200)
 root = createRoot(document.getElementById('root')!)
 await render()
-check('intro shows again after remount', await waitFor(() => text().includes('Take Control of')))
-await click('ENTER YOUR CAMPUS')
+check('boot does not replay in the same session', !text().includes('INITIALIZING CAMPUS//OS'))
 check('app restores session after remount', await waitFor(() => text().includes('100.0%')))
 
 // ---- Backup export shape ----
