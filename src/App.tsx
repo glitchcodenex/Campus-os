@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { AppShell } from './components/Shell'
 import { LogoMark } from './components/Logo'
 import { useRoute } from './lib/router'
@@ -8,6 +8,8 @@ import { Landing } from './landing/Landing'
 export function App() {
   const { ready, settings, saveSettings, error } = useApp()
   const { route, param, navigate } = useRoute()
+  // The introduction opens on every page load; Enter takes you to the dashboard.
+  const [entered, setEntered] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme
@@ -15,7 +17,7 @@ export function App() {
     if (meta) meta.setAttribute('content', settings.theme === 'dark' ? '#0a0b10' : '#f4f5f9')
   }, [settings.theme])
 
-  const showIntro = !settings.onboarded || route === 'intro'
+  const showIntro = !entered || route === 'intro'
 
   if (!ready) {
     return (
@@ -31,12 +33,9 @@ export function App() {
     return (
       <Landing
         onEnter={() => {
-          if (visiting) {
-            navigate('overview')
-          } else {
-            saveSettings({ onboarded: true })
-            navigate('overview')
-          }
+          saveSettings({ onboarded: true })
+          setEntered(true)
+          navigate('overview')
         }}
         enterLabel={visiting ? 'BACK TO DASHBOARD' : 'ENTER YOUR CAMPUS'}
       />

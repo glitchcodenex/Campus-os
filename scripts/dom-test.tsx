@@ -176,6 +176,8 @@ await React.act(async () => {
 await wait(200)
 root = createRoot(document.getElementById('root')!)
 await render()
+check('intro shows again after remount', await waitFor(() => text().includes('Take Control of')))
+await click('ENTER YOUR CAMPUS')
 check('app restores session after remount', await waitFor(() => text().includes('100.0%')))
 
 // ---- Backup export shape ----
