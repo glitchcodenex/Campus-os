@@ -30,6 +30,7 @@ import {
   Toggle,
   cx,
 } from '../components/ui'
+import { requestBootReplay } from '../boot/session'
 import type { PageProps } from '../lib/router'
 import { useApp } from '../lib/store'
 import type { DashboardWidgets, NotifyPrefs } from '../lib/types'
@@ -227,8 +228,8 @@ export function SettingsPage({ navigate }: PageProps) {
         crumbs={[{ label: 'Dashboard', to: 'overview' }, { label: 'Settings' }]}
         navigate={navigate}
         actions={
-          <Button size="sm" icon={Sparkles} onClick={() => navigate('intro')}>
-            Replay introduction
+          <Button size="sm" icon={Sparkles} onClick={requestBootReplay}>
+            Replay boot intro
           </Button>
         }
       />
@@ -498,8 +499,13 @@ export function SettingsPage({ navigate }: PageProps) {
         }}
       />
 
-      <p className="flex items-center gap-1.5 text-[11px] text-faint">
-        <Info size={12} /> Need the introduction again? Use “Replay introduction” at the top of this page.
+      <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-faint">
+        <Info size={12} /> Need the startup sequence again? Use “Replay boot intro” at the top. The full
+        introduction page is at{' '}
+        <button type="button" onClick={() => navigate('intro')} className="underline hover:text-fg">
+          #/intro
+        </button>
+        .
       </p>
     </div>
   )

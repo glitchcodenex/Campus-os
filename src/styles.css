@@ -182,6 +182,66 @@ html[data-theme='light'] .scanlines {
   );
 }
 
+/* Boot sequence motion. All of it is switched off by the reduced-motion rule. */
+@utility boot-rise {
+  animation: boot-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility boot-line {
+  animation: boot-line 0.32s ease-out both;
+}
+@utility boot-sweep {
+  animation: boot-sweep-move 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.35s both;
+}
+@utility boot-leave {
+  animation: boot-leave 0.45s ease-in both;
+}
+@utility boot-fade-out {
+  animation: boot-fade-out 0.06s linear both;
+}
+@keyframes boot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes boot-leave {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+@keyframes boot-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes boot-sweep-move {
+  from {
+    transform: translateX(-140%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
 /* Mono caption used for system read-outs. */
 @utility readout {
   font-family: var(--font-mono);
