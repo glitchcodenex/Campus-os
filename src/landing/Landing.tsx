@@ -86,6 +86,14 @@ const PREVIEW_TASKS = [
 
 const PREVIEW_BARS = [82, 91, 74, 96, 68, 88]
 
+/** Put your photo at public/creator.jpg. Until then the card shows your initials. */
+const CREATOR = {
+  name: 'glitchcodenex',
+  role: 'Creator & Developer',
+  photo: './creator.jpg',
+  note: 'Designed and built as a personal academic command centre.',
+}
+
 export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLabel: string }) {
   const { settings } = useApp()
   const [scrolled, setScrolled] = useState(false)
@@ -330,19 +338,66 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
       </main>
 
       <footer className="border-t border-line px-4 py-8 sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5">
-            <LogoMark size={22} />
-            <div>
-              <p className="text-xs font-medium">CAMPUS//OS</p>
-              <p className="text-[10px] text-faint">Built for Academic Precision · OBSIDIAN × AMBER</p>
+        <div className="mx-auto max-w-6xl space-y-6">
+          <CreatorCard />
+          <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <LogoMark size={22} />
+              <div>
+                <p className="text-xs font-medium">CAMPUS//OS</p>
+                <p className="text-[10px] text-faint">Built for Academic Precision · OBSIDIAN × AMBER</p>
+              </div>
             </div>
+            <p className="flex items-center gap-1.5 text-[10px] text-faint">
+              <Lock size={11} /> Data stays in this browser · Export anytime
+            </p>
           </div>
-          <p className="flex items-center gap-1.5 text-[10px] text-faint">
-            <Lock size={11} /> Data stays in this browser · Export anytime
-          </p>
         </div>
       </footer>
+    </div>
+  )
+}
+
+function CreatorCard() {
+  const [noPhoto, setNoPhoto] = useState(false)
+  const initials = CREATOR.name
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('')
+
+  return (
+    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface-2 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-4">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-accent/40 bg-raised">
+          {noPhoto ? (
+            <span
+              className="flex h-full w-full items-center justify-center font-mono text-sm tracking-[0.1em] text-accent"
+              aria-hidden
+            >
+              {initials}
+            </span>
+          ) : (
+            <img
+              src={CREATOR.photo}
+              alt={`${CREATOR.name}, ${CREATOR.role}`}
+              width={128}
+              height={128}
+              loading="lazy"
+              decoding="async"
+              onError={() => setNoPhoto(true)}
+              className="h-full w-full object-cover"
+            />
+          )}
+        </div>
+        <div className="min-w-0">
+          <p className="mono-label">Creator</p>
+          <p className="mt-1 text-sm font-semibold">{CREATOR.name}</p>
+          <p className="text-[11px] text-muted">{CREATOR.role}</p>
+        </div>
+      </div>
+      <p className="max-w-sm text-[11px] leading-relaxed text-faint sm:text-right">{CREATOR.note}</p>
     </div>
   )
 }
