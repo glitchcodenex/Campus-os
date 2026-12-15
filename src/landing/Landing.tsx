@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
@@ -93,6 +93,15 @@ const CREATOR = {
   photo: './creator.jpg',
   note: 'Designed and built as a personal academic command centre.',
 }
+
+/** Easter egg: tap the creator photo five times to open the secret image. */
+const SECRET = {
+  image: './secret.png',
+  title: 'You found the hidden room.',
+  note: 'Five taps on the creator photo. Nobody asked. You looked anyway.',
+}
+const SECRET_TAPS = 5
+const TAP_RESET_MS = 900
 
 export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLabel: string }) {
   const { settings } = useApp()
@@ -360,6 +369,9 @@ export function Landing({ onEnter, enterLabel }: { onEnter: () => void; enterLab
 
 function CreatorCard() {
   const [noPhoto, setNoPhoto] = useState(false)
+  const [taps, setTaps] = useState(0)
+  const [secret, setSecret] = useState(false)
+  const resetTimer = useRef<number | null>(null)
   const initials = CREATOR.name
     .split(/[\s._-]+/)
     .filter(Boolean)
@@ -367,10 +379,46 @@ function CreatorCard() {
     .map((part) => part[0]?.toUpperCase())
     .join('')
 
+  useEffect(() => () => {
+    if (resetTimer.current) window.clearTimeout(resetTimer.current)
+  }, [])
+
+  useEffect(() => {
+    if (!secret) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSecret(false)
+    }
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
+  }, [secret])
+
+  const tapPhoto = () => {
+    if (resetTimer.current) window.clearTimeout(resetTimer.current)
+    const next = taps + 1
+    if (next >= SECRET_TAPS) {
+      setTaps(0)
+      setSecret(true)
+      return
+    }
+    setTaps(next)
+    resetTimer.current = window.setTimeout(() => setTaps(0), TAP_RESET_MS)
+  }
+
   return (
+    <>
     <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface-2 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-4">
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-accent/40 bg-raised">
+        <button
+          type="button"
+          onClick={tapPhoto}
+          aria-label={`${CREATOR.name} photo`}
+          className="relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-full border border-accent/40 bg-raised transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
           {noPhoto ? (
             <span
               className="flex h-full w-full items-center justify-center font-mono text-sm tracking-[0.1em] text-accent"
@@ -390,7 +438,7 @@ function CreatorCard() {
               className="h-full w-full object-cover"
             />
           )}
-        </div>
+        </button>
         <div className="min-w-0">
           <p className="mono-label">Creator</p>
           <p className="mt-1 text-sm font-semibold">{CREATOR.name}</p>
@@ -398,6 +446,47 @@ function CreatorCard() {
         </div>
       </div>
       <p className="max-w-sm text-[11px] leading-relaxed text-faint sm:text-right">{CREATOR.note}</p>
+    </div>
+    {secret && <SecretReveal onClose={() => setSecret(false)} />}
+    </>
+  )
+}
+
+function SecretReveal({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Secret unlocked"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    >
+      <button
+        type="button"
+        aria-label="Close secret"
+        onClick={onClose}
+        className="absolute inset-0 cursor-pointer bg-bg/85 backdrop-blur-md"
+      />
+      <div className="animate-fade-up relative w-full max-w-sm overflow-hidden rounded-2xl border border-accent/40 bg-surface-2 shadow-2xl">
+        <img
+          src={SECRET.image}
+          alt="Hidden amber sigil"
+          width={512}
+          height={512}
+          className="aspect-square w-full object-cover"
+        />
+        <div className="space-y-2 p-4">
+          <p className="mono-label text-accent">Secret unlocked</p>
+          <p className="text-sm font-semibold">{SECRET.title}</p>
+          <p className="text-[11px] leading-relaxed text-muted">{SECRET.note}</p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-1 cursor-pointer rounded-lg border border-line bg-raised px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent/40 hover:text-accent"
+          >
+            Close
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
